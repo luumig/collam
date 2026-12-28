@@ -17,6 +17,8 @@ $(OBJ_DIR)/%.o: %.c
 	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/test.o: bump_allocator.c collam.h
+
 clean:
 	rm -rf $(OBJ_DIR)
 
