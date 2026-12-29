@@ -73,6 +73,7 @@ int main(void) {
     char *big = collam(128);
     t_header *big_header = header_of(big);
     size_t big_block_size = get_size(big_header);
+    char *tmp = collam(1);
     collam_free(big);
     assert(is_free(big_header) == 1);
 
@@ -87,6 +88,9 @@ int main(void) {
     assert(get_size(small_header) + get_size(leftover_header) ==
            big_block_size);
     assert(get_prev_block_size(leftover_header) == get_size(small_header));
+    collam_free(tmp);
+    assert(used == (size_t)((unsigned char *)leftover_header - heap.bytes));
+    assert(last_block_size == get_size(small_header));
 
     // merge and fragmentation test
     char *first = collam(30);

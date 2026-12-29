@@ -140,6 +140,11 @@ void collam_free(void *p_start) {
         if (is_free(prev_header)) {
             set_size(prev_header, get_size(prev_header) + get_size(header));
             update_next_block_prev_size(prev_block_offset);
+            offset = prev_block_offset;
         }
+    }
+    if (offset + get_size(header_at(offset)) == used) {
+        last_block_size = get_prev_block_size(header_at(offset));
+        used = offset;
     }
 }
